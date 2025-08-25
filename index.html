@@ -1,0 +1,70 @@
+import React, { useState } from "react";
+
+export default function HabitLoopVisualizer() {
+  const [habits, setHabits] = useState([]);
+  const [cue, setCue] = useState("");
+  const [routine, setRoutine] = useState("");
+  const [reward, setReward] = useState("");
+
+  const addHabit = () => {
+    if (cue && routine && reward) {
+      setHabits([...habits, { cue, routine, reward }]);
+      setCue("");
+      setRoutine("");
+      setReward("");
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <h1 className="text-3xl font-bold mb-4 text-center">
+        Habit Loop Visualizer
+      </h1>
+
+      <div className="flex flex-wrap gap-2 justify-center mb-6">
+        <input
+          placeholder="Cue"
+          value={cue}
+          onChange={(e) => setCue(e.target.value)}
+          className="border p-2 rounded"
+        />
+        <input
+          placeholder="Routine"
+          value={routine}
+          onChange={(e) => setRoutine(e.target.value)}
+          className="border p-2 rounded"
+        />
+        <input
+          placeholder="Reward"
+          value={reward}
+          onChange={(e) => setReward(e.target.value)}
+          className="border p-2 rounded"
+        />
+        <button
+          onClick={addHabit}
+          className="bg-blue-600 text-white px-4 py-2 rounded"
+        >
+          Add
+        </button>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        {habits.map((h, i) => (
+          <div
+            key={i}
+            className="bg-white p-4 shadow rounded-lg border flex flex-col items-center"
+          >
+            <div className="flex items-center gap-4">
+              <div className="p-2 bg-yellow-200 rounded">{h.cue}</div>
+              <span className="font-bold">→</span>
+              <div className="p-2 bg-green-200 rounded">{h.routine}</div>
+              <span className="font-bold">→</span>
+              <div className="p-2 bg-blue-200 rounded">{h.reward}</div>
+            </div>
+            <p className="text-sm text-gray-500 mt-2">Loop {i + 1}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
